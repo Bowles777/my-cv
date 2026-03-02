@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luke Bowles — Software Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f7f4ef;
+    --surface: #ffffff;
+    --text: #1a1a1a;
+    --muted: #777;
+    --light: #aaa;
+    --accent: #c8873a;
+    --accent-dark: #a06b28;
+    --rule: #ddd;
+    --green: #2e7d4f;
+    --green-bright: #4afa7b;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  @media print {
+    #egg, .hint, .konami-pips { display: none !important; }
+    body { background: white; }
+    .cv-page { max-width: 100%; box-shadow: none; }
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--mono);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .cv-page {
+    max-width: 800px;
+    width: 100%;
+    background: var(--surface);
+    box-shadow: 0 2px 40px rgba(0,0,0,0.08), 0 0 0 1px rgba(0,0,0,0.04);
+    padding: 3.5rem 4rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (max-width: 640px) {
+    .cv-page { padding: 2rem 1.5rem; }
+  }
+
+  /* ── HEADER ── */
+  .cv-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.75rem;
+    border-bottom: 2px solid var(--text);
+  }
+
+  .cv-header-left {}
+
+  .cv-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 6vw, 3rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .cv-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .cv-role {
+    margin-top: 0.5rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .cv-contacts {
+    margin-top: 0.9rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    font-size: 0.7rem;
+    color: var(--muted);
+  }
+
+  .cv-contacts a {
+    color: var(--accent-dark);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .cv-contacts a:hover { border-color: var(--accent); }
+
+  .cv-summary {
+    max-width: 520px;
+    font-size: 0.76rem;
+    line-height: 1.7;
+    color: var(--muted);
+    margin-top: 1rem;
+  }
+
+  /* ── SECTION ── */
+  .cv-section {
+    margin-top: 1.75rem;
+  }
+
+  .section-title {
+    font-size: 0.62rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  /* ── EXPERIENCE ── */
+  .job {
+    margin-bottom: 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.1rem 1rem;
+  }
+
+  .job-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text);
+    grid-column: 1;
+  }
+
+  .job-company {
+    font-size: 0.78rem;
+    color: var(--accent-dark);
+    font-style: italic;
+    font-family: 'DM Serif Display', serif;
+    grid-column: 1;
+  }
+
+  .job-date {
+    font-size: 0.68rem;
+    color: var(--light);
+    text-align: right;
+    grid-row: 1 / 3;
+    grid-column: 2;
+    white-space: nowrap;
+    padding-top: 0.1rem;
+  }
+
+  .job-bullets {
+    grid-column: 1 / -1;
+    margin-top: 0.5rem;
+    padding-left: 1.2rem;
+    list-style: none;
+  }
+
+  .job-bullets li {
+    font-size: 0.74rem;
+    line-height: 1.65;
+    color: #555;
+    position: relative;
+    margin-bottom: 0.2rem;
+  }
+  .job-bullets li::before {
+    content: '—';
+    position: absolute;
+    left: -1.2rem;
+    color: var(--accent);
+    font-size: 0.7rem;
+  }
+
+  /* ── SKILLS GRID ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1rem;
+  }
+
+  .skill-group-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+
+  .tag {
+    font-size: 0.65rem;
+    border: 1px solid var(--rule);
+    padding: 0.2rem 0.5rem;
+    color: var(--muted);
+    border-radius: 2px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .tag:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── EDUCATION ── */
+  .edu-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.1rem;
+    margin-bottom: 1rem;
+  }
+  .edu-degree { font-size: 0.84rem; font-weight: 600; }
+  .edu-school { font-size: 0.76rem; color: var(--accent-dark); font-style: italic; font-family: 'DM Serif Display', serif; }
+  .edu-date { font-size: 0.68rem; color: var(--light); text-align: right; grid-row: 1/3; }
+
+  /* ── EXTRA ── */
+  .extra-item {
+    margin-bottom: 0.5rem;
+    font-size: 0.74rem;
+    line-height: 1.6;
+    color: #555;
+  }
+  .extra-item strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* ── HINT ── */
+  .hint {
+    position: fixed;
+    bottom: 1.2rem;
+    right: 1.2rem;
+    font-size: 0.6rem;
+    color: #ccc;
+    letter-spacing: 0.08em;
+    z-index: 2;
+    cursor: default;
+    user-select: none;
+    font-family: var(--mono);
+    transition: color 0.3s;
+  }
+  .hint:hover { color: #aaa; }
+
+  .konami-pips {
+    position: fixed;
+    bottom: 1.2rem;
+    left: 1.2rem;
+    display: flex;
+    gap: 4px;
+    z-index: 5;
+  }
+  .pip {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: #ddd;
+    transition: background 0.15s;
+  }
+  .pip.lit { background: var(--accent); }
+
+  /* ── EASTER EGG OVERLAY ── */
+  #egg {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    backdrop-filter: blur(6px);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    font-family: var(--mono);
+  }
+  #egg.active { display: flex; }
+
+  .terminal-window {
+    width: min(520px, 95vw);
+    border: 1px solid var(--green-bright);
+    border-radius: 6px;
+    box-shadow: 0 0 50px rgba(74,250,123,0.12), 0 0 100px rgba(74,250,123,0.05);
+    overflow: hidden;
+    animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0.75) translateY(30px); opacity: 0; }
+    to   { transform: scale(1) translateY(0); opacity: 1; }
+  }
+
+  .t-bar {
+    background: #111;
+    border-bottom: 1px solid #222;
+    padding: 0.55rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .t-dot { width: 11px; height: 11px; border-radius: 50%; }
+  .t-dot.r { background: #ff5f57; }
+  .t-dot.y { background: #febc2e; }
+  .t-dot.g { background: #28c840; }
+  .t-bar-title {
+    margin-left: auto;
+    font-size: 0.62rem;
+    color: #444;
+    letter-spacing: 0.1em;
+  }
+
+  .t-body {
+    background: #000;
+    padding: 1rem;
+  }
+
+  .t-boot {
+    color: var(--green-bright);
+    font-size: 0.7rem;
+    line-height: 1.7;
+    margin-bottom: 0.75rem;
+    white-space: pre;
+  }
+
+  .game-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.68rem;
+    color: #444;
+    margin-bottom: 0.4rem;
+    padding: 0 2px;
+    letter-spacing: 0.04em;
+  }
+  .game-meta span { color: var(--green-bright); }
+
+  .game-wrap {
+    position: relative;
+    display: inline-block;
+    line-height: 0;
+  }
+
+  #gc {
+    display: block;
+    border: 1px solid #0d260d;
+    background: #010801;
+    image-rendering: pixelated;
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+  }
+
+  .game-over {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    pointer-events: none;
+  }
+  .game-over h2 {
+    font-size: 1.1rem;
+    color: var(--green-bright);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-shadow: 0 0 20px rgba(74,250,123,0.5);
+  }
+  .game-over p {
+    font-size: 0.65rem;
+    color: #555;
+    margin-top: 0.4rem;
+  }
+
+  .t-controls {
+    margin-top: 0.6rem;
+    font-size: 0.62rem;
+    color: #2a2a2a;
+    text-align: center;
+    letter-spacing: 0.06em;
+  }
+
+  .close-egg {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: #333;
+    cursor: pointer;
+    z-index: 1000;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid #222;
+    letter-spacing: 0.08em;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .close-egg:hover { color: var(--green-bright); border-color: var(--green-bright); }
+</style>
+</head>
+<body>
+
+<!-- ══════════════ CV ══════════════ -->
+<div class="cv-page">
+
+  <header class="cv-header">
+    <div class="cv-header-left">
+      <h1 class="cv-name">Luke <em>Bowles</em></h1>
+      <p class="cv-role">Software Engineer</p>
+      <div class="cv-contacts">
+        <span>Perth, Western Australia</span>
+        <span>+61 429 535 530</span>
+        <a href="mailto:Luke.Bowles7@gmail.com">Luke.Bowles7@gmail.com</a>
+        <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+        <a href="https://github.com" target="_blank">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <p class="cv-summary">
+    Software Engineer with 3+ years of experience in full-stack and mobile application development within FinTech and automated logistics. Expert in high-performance web applications using React, Next.js, and TypeScript, backed by Java, Python, and SQL. Proven ability to lead frontend design processes and deliver innovative solutions in fast-paced Agile environments.
+  </p>
+
+  <!-- Employment -->
+  <section class="cv-section">
+    <div class="section-title">Employment History</div>
+
+    <div class="job">
+      <div class="job-title">Software Engineer</div>
+      <div class="job-date">Aug 2025 — Present</div>
+      <div class="job-company">FinClear, Perth</div>
+      <ul class="job-bullets">
+        <li>Engineered a comprehensive software suite enhancement for web applications enabling financial advisers to execute transactions on the Australian Stock Markets.</li>
+        <li>Developed and optimised Java Microservices to facilitate synchronous system interactions and data integrity.</li>
+        <li>Collaborated within a high-performing Agile Scrum team to deliver iterative features for large-scale financial platforms.</li>
+        <li>Leveraged TypeScript, React, and Next.js to modernise legacy UI components and improve user experience.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-title">Lead Frontend Developer</div>
+      <div class="job-date">Oct 2023 — May 2025</div>
+      <div class="job-company">DDC, Manchester</div>
+      <ul class="job-bullets">
+        <li>Led frontend architecture for three major projects, managing design mockups and implementation from inception to deployment.</li>
+        <li>Developed an automated "Bill of Lading" input portal using React, Vite, and MUI — incorporating a personalised CLI, complex data visualisation, and real-time statistics.</li>
+        <li>Architected a construction material catalogue with Next.js, optimising for performance and searchability.</li>
+        <li>Maintained and enhanced a mobile platform using React Native for iOS and Android, utilising Xcode and Android Studio for platform-specific debugging.</li>
+        <li>Refactored legacy JavaScript and Java codebases to improve maintainability and system uptime.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-title">Graduate Software Programmer</div>
+      <div class="job-date">Nov 2021 — May 2023</div>
+      <div class="job-company">FinClear, Perth</div>
+      <ul class="job-bullets">
+        <li>Developed software features and alterations based on rigorous design specifications within the FinTech sector.</li>
+        <li>Gained deep domain knowledge of financial business models, applying technical solutions to industry-specific problems.</li>
+        <li>Expanded technical proficiency in SQL (PostgreSQL, Oracle, MSSQL), JavaFX, and Polymer.</li>
+        <li>Actively participated in cross-functional team meetings, enhancing communication and project timeline management.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="cv-section">
+    <div class="section-title">Skills</div>
+    <div class="skills-grid">
+      <div>
+        <div class="skill-group-label">Languages</div>
+        <div class="skill-tags">
+          <span class="tag">Java</span><span class="tag">Python</span><span class="tag">TypeScript</span>
+          <span class="tag">JavaScript</span><span class="tag">SQL</span><span class="tag">C</span>
+          <span class="tag">C++</span><span class="tag">R</span><span class="tag">HTML/CSS</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-label">Frameworks</div>
+        <div class="skill-tags">
+          <span class="tag">React</span><span class="tag">Next.js</span><span class="tag">React Native</span>
+          <span class="tag">Vite</span><span class="tag">MUI</span><span class="tag">JavaFX</span>
+          <span class="tag">Polymer</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-label">Testing</div>
+        <div class="skill-tags">
+          <span class="tag">Cypress</span><span class="tag">Gherkin</span><span class="tag">Cucumber</span>
+          <span class="tag">Postman</span><span class="tag">JUnit</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-label">Tools & DevOps</div>
+        <div class="skill-tags">
+          <span class="tag">Docker</span><span class="tag">AWS</span><span class="tag">Git</span>
+          <span class="tag">RabbitMQ</span><span class="tag">Maven</span><span class="tag">Consul</span>
+          <span class="tag">Vault</span><span class="tag">Terraform</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-label">Management / Design</div>
+        <div class="skill-tags">
+          <span class="tag">Agile / Scrum</span><span class="tag">Jira</span><span class="tag">Confluence</span>
+          <span class="tag">Figma</span><span class="tag">Miro</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section class="cv-section">
+    <div class="section-title">Education</div>
+    <div class="edu-item">
+      <div class="edu-degree">BSc Computer Science &amp; Data Science</div>
+      <div class="edu-date">2020 — 2023</div>
+      <div class="edu-school">University of Western Australia, Perth</div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-degree">ATAR (WACE) Certificate</div>
+      <div class="edu-date">2014 — 2019</div>
+      <div class="edu-school">Hale School, Perth</div>
+    </div>
+  </section>
+
+  <!-- Extra-Curricular -->
+  <section class="cv-section">
+    <div class="section-title">Extra-Curricular &amp; Interests</div>
+    <div class="extra-item"><strong>Rugby</strong> — Debuted in WA Premier Grade at 18, represented WA State U19s and Cheshire County (UK). Developed leadership and teamwork skills through elite sport.</div>
+    <div class="extra-item"><strong>Water Polo</strong> — National Club Champion (2018 U16s). Captained various school and club teams.</div>
+    <div class="extra-item"><strong>Travelling</strong> — Visited 30+ countries in the last 3 years, gaining a global perspective on cultural and professional environments.</div>
+  </section>
+
+</div>
+
+<!-- hint & pips -->
+<div class="hint">// try the konami code</div>
+<div class="konami-pips" id="pips"></div>
+
+<!-- ══════════════ EASTER EGG ══════════════ -->
+<div id="egg">
+  <span class="close-egg" onclick="closeEgg()">[ ESC ] close</span>
+  <div class="terminal-window">
+    <div class="t-bar">
+      <div class="t-dot r"></div><div class="t-dot y"></div><div class="t-dot g"></div>
+      <div class="t-bar-title">snake.exe — fintech edition</div>
+    </div>
+    <div class="t-body">
+      <div class="t-boot">$ ssh luke@bowles.dev
+> password accepted ✓
+> curiosity detected — launching easter_egg.js</div>
+      <div class="game-meta">
+        score: <span id="score-el">0</span> &nbsp;·&nbsp; best: <span id="hi-el">0</span> &nbsp;·&nbsp; speed: <span id="spd-el">1</span>
+      </div>
+      <div class="game-wrap">
+        <canvas id="gc" width="480" height="288"></canvas>
+        <div class="game-over" id="go-msg">
+          <h2>Game Over</h2>
+          <p>[ SPACE ] restart</p>
+        </div>
+      </div>
+      <div class="t-controls">arrow keys / wasd &nbsp;·&nbsp; esc to close &nbsp;·&nbsp; space to restart</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── Konami ──
+const SEQ = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+let ki = 0;
+const pipsEl = document.getElementById('pips');
+SEQ.forEach(() => { const d = document.createElement('div'); d.className = 'pip'; pipsEl.appendChild(d); });
+
+function refreshPips() {
+  pipsEl.querySelectorAll('.pip').forEach((p,i) => p.classList.toggle('lit', i < ki));
+}
+
+document.addEventListener('keydown', e => {
+  if (document.getElementById('egg').classList.contains('active')) {
+    handleKey(e);
+    if (e.key === 'Escape') closeEgg();
+    return;
+  }
+  if (e.key === SEQ[ki]) {
+    ki++;
+    refreshPips();
+    if (ki === SEQ.length) { ki = 0; refreshPips(); openEgg(); }
+  } else {
+    ki = (e.key === SEQ[0]) ? 1 : 0;
+    refreshPips();
+  }
+});
+
+function openEgg() { document.getElementById('egg').classList.add('active'); initGame(); }
+function closeEgg() { document.getElementById('egg').classList.remove('active'); cancelAnimationFrame(raf); }
+
+// ── Snake ──
+const canvas = document.getElementById('gc');
+const ctx = canvas.getContext('2d');
+const W = 480, H = 288, CELL = 24;
+const COLS = W/CELL, ROWS = H/CELL;
+
+const FOODS = ['React','Java','SQL','Docker','AWS','Git','npm i','async','TS','next()','merge','PR ✓','debug','deploy'];
+
+let snake, dir, nd, food, foodTxt, score, best = 0, dead, raf, last, interval;
+
+function initGame() {
+  snake = [{x:8,y:6},{x:7,y:6},{x:6,y:6}];
+  dir = nd = {x:1,y:0};
+  score = 0; dead = false; interval = 140;
+  document.getElementById('go-msg').style.display = 'none';
+  spawnFood();
+  updateHUD();
+  cancelAnimationFrame(raf);
+  last = null;
+  raf = requestAnimationFrame(loop);
+}
+
+function spawnFood() {
+  let p;
+  do { p = {x:Math.floor(Math.random()*COLS), y:Math.floor(Math.random()*ROWS)}; }
+  while (snake.some(s => s.x===p.x && s.y===p.y));
+  food = p;
+  foodTxt = FOODS[Math.floor(Math.random()*FOODS.length)];
+}
+
+function updateHUD() {
+  document.getElementById('score-el').textContent = score;
+  document.getElementById('hi-el').textContent = best;
+  document.getElementById('spd-el').textContent = Math.floor(score/4)+1;
+}
+
+function loop(ts) {
+  if (dead) return;
+  if (!last) last = ts;
+  if (ts - last >= interval) { last = ts; tick(); }
+  draw();
+  raf = requestAnimationFrame(loop);
+}
+
+function tick() {
+  dir = nd;
+  const h = {x:(snake[0].x+dir.x+COLS)%COLS, y:(snake[0].y+dir.y+ROWS)%ROWS};
+  if (snake.some(s=>s.x===h.x&&s.y===h.y)) { endGame(); return; }
+  snake.unshift(h);
+  if (h.x===food.x && h.y===food.y) {
+    score++;
+    if (score>best) best=score;
+    interval = Math.max(50, 140 - score*6);
+    spawnFood();
+    updateHUD();
+  } else {
+    snake.pop();
+  }
+}
+
+function draw() {
+  ctx.fillStyle = '#010801';
+  ctx.fillRect(0,0,W,H);
+
+  // grid
+  ctx.strokeStyle = '#060f06';
+  ctx.lineWidth = 0.5;
+  for(let x=0;x<=COLS;x++){ctx.beginPath();ctx.moveTo(x*CELL,0);ctx.lineTo(x*CELL,H);ctx.stroke();}
+  for(let y=0;y<=ROWS;y++){ctx.beginPath();ctx.moveTo(0,y*CELL);ctx.lineTo(W,y*CELL);ctx.stroke();}
+
+  // food
+  ctx.font = `bold 11px 'JetBrains Mono', monospace`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#f0c14b';
+  ctx.shadowColor = '#f0c14b';
+  ctx.shadowBlur = 10;
+  ctx.fillText(foodTxt.length>6?foodTxt.slice(0,6):foodTxt, food.x*CELL+CELL/2, food.y*CELL+CELL/2);
+  ctx.shadowBlur = 0;
+
+  // snake
+  snake.forEach((s,i) => {
+    const t = 1 - (i/snake.length)*0.55;
+    ctx.fillStyle = i===0 ? '#4afa7b' : `rgba(74,250,123,${t})`;
+    ctx.shadowColor = i===0 ? '#4afa7b' : 'transparent';
+    ctx.shadowBlur = i===0 ? 12 : 0;
+    const p = i===0?1:2;
+    ctx.fillRect(s.x*CELL+p, s.y*CELL+p, CELL-p*2, CELL-p*2);
+    if(i===0){
+      // eyes
+      ctx.fillStyle='#000';
+      const ex = dir.x===0?[4,12]:[dir.x>0?CELL-7:3,CELL-7];
+      const ey = dir.y===0?[4,4]:[dir.y>0?CELL-7:3,4];
+      ctx.fillRect(s.x*CELL+ex[0],s.y*CELL+(dir.y===0?5:ey[0]),3,3);
+      if(dir.x===0)ctx.fillRect(s.x*CELL+ex[1],s.y*CELL+5,3,3);
+    }
+  });
+  ctx.shadowBlur=0;
+  ctx.textAlign='left';
+}
+
+function endGame() {
+  dead=true;
+  updateHUD();
+  document.getElementById('go-msg').style.display='block';
+}
+
+function handleKey(e) {
+  const m={ArrowUp:{x:0,y:-1},ArrowDown:{x:0,y:1},ArrowLeft:{x:-1,y:0},ArrowRight:{x:1,y:0},
+           w:{x:0,y:-1},s:{x:0,y:1},a:{x:-1,y:0},d:{x:1,y:0}};
+  if(e.key===' '&&dead){initGame();return;}
+  const n=m[e.key];
+  if(!n)return;
+  if(n.x===-dir.x&&n.y===-dir.y)return;
+  nd=n;
+  if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))e.preventDefault();
+}
+</script>
+</body>
+</html>
